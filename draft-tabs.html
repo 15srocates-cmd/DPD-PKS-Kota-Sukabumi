@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAFT — Website DPD PKS Kota Sukabumi (Tab)</title>
+<style>
+  :root{
+    --orange:#fe5000;--orange-hover:#e04600;--orange-soft:#fff3ed;
+    --dark:#111827;--slate:#334155;--muted:#64748b;--line:#e2e8f0;--bg-soft:#f8fafc;
+    --radius:14px;--shadow:0 1px 3px rgba(17,24,39,.06),0 8px 24px rgba(17,24,39,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--dark);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none;cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:760px;margin:0 auto;padding:0 20px}
+
+  .draft-bar{background:var(--dark);color:#fff;text-align:center;font-size:13px;padding:8px 16px}
+  .draft-bar b{color:#ffb28a}
+
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:11px}
+  .logo-badge{width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .logo-text{display:flex;flex-direction:column;line-height:1.15}
+  .logo-text b{font-size:14.5px}
+  .logo-text em{font-style:normal;font-size:11.5px;color:var(--orange);font-weight:600}
+  nav.links{display:flex;align-items:center;gap:18px}
+  nav.links a{font-size:14px;font-weight:600;color:var(--slate);transition:color .15s;border:none;background:none;cursor:pointer;padding:0}
+  nav.links a:hover{color:var(--orange)}
+  nav.links a.active{color:var(--orange)}
+  .btn{display:inline-flex;align-items:center;gap:7px;background:var(--orange);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;transition:background .15s;white-space:nowrap;border:none;cursor:pointer}
+  .btn:hover{background:var(--orange-hover)}
+  .btn.ghost{background:transparent;color:var(--dark);border:1.5px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--orange);color:var(--orange)}
+
+  /* Halaman (tab) */
+  .page{display:none}
+  .page.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  section.hero{background:linear-gradient(135deg,var(--orange-soft) 0%,#fff 60%);border-bottom:1px solid var(--line);padding:64px 0 72px}
+  .kicker{display:inline-flex;align-items:center;gap:7px;background:var(--orange);color:#fff;font-size:12px;font-weight:700;padding:5px 13px;border-radius:999px}
+  .hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;font-weight:800;margin:18px 0 14px;letter-spacing:-.5px}
+  .hero h1 span{color:var(--orange)}
+  .hero p.lead{color:var(--muted);font-size:17px;max-width:640px}
+  .hero .actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+  .hero-meta{display:flex;gap:26px;margin-top:38px;flex-wrap:wrap}
+  .hero-meta .m{display:flex;align-items:center;gap:10px;color:var(--slate);font-size:14px}
+  .hero-meta .dot{width:9px;height:9px;border-radius:50%;background:var(--orange)}
+
+  .page-head{background:linear-gradient(135deg,var(--orange-soft) 0%,#fff 70%);border-bottom:1px solid var(--line);padding:40px 0}
+  .page-head h1{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.4px;margin:8px 0}
+  .page-head p{color:var(--muted);font-size:15.5px;max-width:640px}
+  .breadcrumb{font-size:13px;color:var(--muted)}
+  .breadcrumb a{color:var(--orange);font-weight:600}
+  .breadcrumb a:hover{text-decoration:underline}
+
+  section.block{padding:56px 0}
+  section.block.soft{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+  .sec-head h2{font-size:26px;font-weight:800}
+  .sec-head .sub{color:var(--muted);font-size:14.5px;max-width:520px}
+  .sec-head .more{font-size:14px;font-weight:700;color:var(--orange);white-space:nowrap}
+
+  .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .quick a{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;transition:all .15s;cursor:pointer}
+  .quick a:hover{border-color:var(--orange);box-shadow:var(--shadow);transform:translateY(-2px)}
+  .quick .ic{width:40px;height:40px;border-radius:10px;background:var(--orange-soft);display:flex;align-items:center;justify-content:center;font-size:20px}
+  .quick b{font-size:15px}
+  .quick span{font-size:13px;color:var(--muted)}
+
+  .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:all .15s}
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+  .card .cover{height:150px;position:relative;display:flex;align-items:flex-end;padding:12px;overflow:hidden}
+  .card .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .card .cover .cat{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.95);color:var(--dark);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .card .body{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .card h3{font-size:16px;font-weight:700;line-height:1.35}
+  .card p{font-size:13.5px;color:var(--muted)}
+  .card .foot{margin-top:auto;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  .card.featured{grid-column:1 / -1;display:grid;grid-template-columns:1.2fr 1fr}
+  .card.featured .cover{height:100%;min-height:220px}
+  .card.featured .body{padding:24px;justify-content:center}
+  .card.featured h3{font-size:20px}
+
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+  .chip{border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:600;color:var(--slate);background:#fff}
+  .chip.on{background:var(--orange);border-color:var(--orange);color:#fff}
+
+  .fraksi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  .member{display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  .avatar{width:62px;height:62px;border-radius:12px;background:var(--orange-soft);color:var(--orange);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .member b{font-size:15px;display:block}
+  .member .role{font-size:12.5px;font-weight:700;color:var(--orange)}
+  .member .info{font-size:13px;color:var(--muted);margin-top:5px}
+  .member .bio{font-size:13px;color:var(--slate);margin-top:8px}
+  .member ul.focus{margin-top:8px;padding-left:18px}
+  .member ul.focus li{font-size:12.5px;color:var(--slate)}
+
+  .agenda-list{display:flex;flex-direction:column;gap:12px}
+  .agenda{display:flex;gap:18px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  .agenda .date{min-width:64px;text-align:center;background:var(--orange);color:#fff;border-radius:10px;padding:10px 8px;font-weight:700;line-height:1.1}
+  .agenda .date .d{font-size:22px;display:block}
+  .agenda .date .m{font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+  .agenda .date.past{background:#94a3b8}
+  .agenda .det{flex:1}
+  .agenda .det b{font-size:15px}
+  .agenda .det p{font-size:13px;color:var(--muted)}
+  .agenda .det .loc{font-size:12.5px;color:var(--slate);margin-top:2px}
+
+  .pub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .pub{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  .pub .tag{display:inline-block;font-size:11px;font-weight:700;background:var(--orange-soft);color:var(--orange);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .pub h3{font-size:15px;line-height:1.35}
+  .pub p{font-size:13px;color:var(--muted);margin-top:6px}
+  .pub .date{font-size:12px;color:var(--muted);margin-top:10px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .panel h3{font-size:18px;font-weight:800;margin-bottom:12px}
+  .panel ul{list-style-position:inside}
+  .panel li{margin-bottom:8px;font-size:14.5px;color:var(--slate)}
+  .officers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .officer{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .officer b{font-size:14px;display:block}
+  .officer span{font-size:12.5px;color:var(--muted)}
+
+  .dpc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .dpc{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  .dpc b{font-size:15px;display:block}
+  .dpc .ketua{font-size:12.5px;font-weight:700;color:var(--orange)}
+  .dpc p{font-size:13px;color:var(--muted);margin-top:6px}
+  .dpc .jadwal{font-size:12.5px;color:var(--slate);margin-top:6px}
+
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .contact-item{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  .contact-item .ic{font-size:22px}
+  .contact-item b{display:block;font-size:14px;margin-top:8px}
+  .contact-item span{font-size:13.5px;color:var(--muted)}
+
+  .form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+  .field label{font-size:13.5px;font-weight:700}
+  .field input,.field select,.field textarea{border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit;font-size:14px;width:100%}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--orange)}
+  .field textarea{min-height:120px;resize:vertical}
+
+  .article{font-size:16px;color:var(--slate);line-height:1.8}
+  .article h2{font-size:22px;font-weight:800;color:var(--dark);margin:28px 0 10px}
+  .article p{margin-bottom:16px}
+  .article ul{margin:0 0 16px 20px}
+  .article li{margin-bottom:6px}
+  .article blockquote{border-left:4px solid var(--orange);background:var(--orange-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;font-style:italic}
+  .article .lead{font-size:18px;color:var(--dark);font-weight:600}
+  .article-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+  .badge-note{display:inline-block;background:var(--orange-soft);color:var(--orange);font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px}
+
+  footer{background:var(--dark);color:#cbd5e1;padding:48px 0 32px}
+  footer .foot-top{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid #1f2937}
+  footer .brand{max-width:360px}
+  footer .brand .logo-text b{color:#fff}
+  footer .brand p{font-size:13.5px;color:#9ca3af;margin-top:12px}
+  footer .fcol b{display:block;color:#fff;font-size:14px;margin-bottom:10px}
+  footer .fcol a{display:block;font-size:13.5px;color:#9ca3af;margin-bottom:6px;cursor:pointer}
+  footer .fcol a:hover{color:var(--orange)}
+  footer .foot-bot{margin-top:24px;font-size:13px;color:#6b7280;text-align:center}
+
+  @media(max-width:760px){
+    nav.links{display:none}
+    .card.featured{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+    .officers{grid-template-columns:1fr}
+    .form .row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="draft-bar">📋 <b>DRAFT</b> — Rancangan website <b>DPD PKS Kota Sukabumi</b> · satu file, navigasi tab</div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" data-page="beranda">
+      <span class="logo-badge">PKS</span>
+      <span class="logo-text"><b>Dewan Pengurus Daerah</b><em>Partai Keadilan Sejahtera Kota Sukabumi</em></span>
+    </a>
+    <nav class="links">
+      <a data-page="beranda" class="active">Beranda</a>
+      <a data-page="tentang">Tentang</a>
+      <a data-page="berita">Berita</a>
+      <a data-page="fraksi">Fraksi</a>
+      <a data-page="agenda">Agenda</a>
+      <a data-page="publikasi">Publikasi</a>
+      <a data-page="kontak">Kontak</a>
+    </nav>
+    <a class="btn" data-page="kontak">Sampaikan Aspirasi</a>
+  </div>
+</header>
+
+<main>
+  <!-- ============ BERANDA ============ -->
+  <section class="page active" id="page-beranda">
+    <div class="hero">
+      <div class="wrap">
+        <span class="kicker">● Portal Resmi</span>
+        <h1>Bersama Melayani <span>Warga Kota Sukabumi</span></h1>
+        <p class="lead">Portal resmi Dewan Pengurus Daerah Partai Keadilan Sejahtera (DPD PKS) Kota Sukabumi. Pusat informasi program daerah, kabar pelayanan masyarakat, kinerja Fraksi DPRD, dan kanal aspirasi warga.</p>
+        <div class="actions">
+          <a class="btn" data-page="berita">Lihat Berita Terbaru</a>
+          <a class="btn ghost" data-page="agenda">Jadwal Kegiatan</a>
+        </div>
+        <div class="hero-meta">
+          <div class="m"><span class="dot"></span> 7 DPC se-Kota Sukabumi</div>
+          <div class="m"><span class="dot"></span> Fraksi DPRD aktif</div>
+          <div class="m"><span class="dot"></span> Kanal aspirasi terbuka</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="quick">
+          <a data-page="berita"><span class="ic">📰</span><b>Berita &amp; Kegiatan</b><span>Kabar pelayanan dan aktivitas DPD</span></a>
+          <a data-page="fraksi"><span class="ic">🏛️</span><b>Fraksi DPRD</b><span>Kinerja &amp; advokasi legislatif</span></a>
+          <a data-page="agenda"><span class="ic">📅</span><b>Agenda Terbuka</b><span>Bakti sosial &amp; dialog warga</span></a>
+          <a data-page="publikasi"><span class="ic">📄</span><b>Publikasi</b><span>Buletin, rilis &amp; dokumen</span></a>
+          <a data-page="kontak"><span class="ic">💬</span><b>Kanal Aspirasi</b><span>Sampaikan usulan warga</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block soft">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><h2>Berita Terbaru</h2><p class="sub">Kabar kegiatan, pelayanan warga, dan kinerja Fraksi DPRD.</p></div>
+          <a class="more" data-page="berita">Semua berita →</a>
+        </div>
+        <div class="news-grid">
+          <article class="card featured">
+            <a class="cover" data-detail"><img src="public/images/cover-pelayanan.svg" alt=""><span class="cat">Pelayanan Masyarakat</span></a>
+            <div class="body">
+              <a data-detail><h3>DPD PKS Kota Sukabumi Gelar Bakti Sosial &amp; Layanan Kesehatan Gratis di 7 Kecamatan</h3></a>
+              <p>Ratusan warga antusias mengikuti pemeriksaan kesehatan gratis, pembagian paket pangan, dan konsultasi layanan warga serentak di tujuh kecamatan.</p>
+              <div class="foot"><span>24 November 2026</span><span>Cikole</span></div>
+            </div>
+          </article>
+          <article class="card">
+            <a class="cover" data-detail"><img src="public/images/cover-pemuda.svg" alt=""><span class="cat">Kepemudaan &amp; Perempuan</span></a>
+            <div class="body">
+              <a data-detail><h3>Forum Pemuda Sukabumi Bahas Peluang Ekonomi Kreatif dan Literasi Digital</h3></a>
+              <p>Puluhan pemuda, mahasiswa, dan pegiat komunitas berdiskusi soal ekonomi kreatif dan konten digital.</p>
+              <div class="foot"><span>14 Nov 2026</span><span>Citamiang</span></div>
+            </div>
+          </article>
+          <article class="card">
+            <a class="cover" data-detail"><img src="public/images/cover-fraksi.svg" alt=""><span class="cat">Fraksi DPRD</span></a>
+            <div class="body">
+              <a data-detail><h3>Fraksi PKS DPRD Dorong Penguatan Anggaran UMKM dan Perbaikan Drainase</h3></a>
+              <p>Fraksi PKS menekankan pendampingan modal UMKM serta percepatan perbaikan saluran drainase rawan genangan.</p>
+              <div class="foot"><span>20 Nov 2026</span><span>Warudoyong</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><h2>Fraksi PKS DPRD Kota Sukabumi</h2><p class="sub">Perwakilan rakyat yang mengawal kebijakan dan anggaran.</p></div>
+          <a class="more" data-page="fraksi">Lihat profil lengkap →</a>
+        </div>
+        <div class="fraksi-grid">
+          <div class="member"><div class="avatar"><img src="public/images/dewan-placeholder.svg" alt=""></div><div><b>H. Danny Ramdhani</b><span class="role">Ketua Fraksi PKS</span><div class="info">Dapil 1 · Komisi I</div></div></div>
+          <div class="member"><div class="avatar"><img src="public/images/dewan-placeholder.svg" alt=""></div><div><b>Ir. Fahmi Alamsyah</b><span class="role">Anggota Fraksi PKS</span><div class="info">Dapil 3 · Komisi II</div></div></div>
+          <div class="member"><div class="avatar"><img src="public/images/dewan-placeholder.svg" alt=""></div><div><b>Hj. Nurul Hidayah, M.Pd.</b><span class="role">Sekretaris Fraksi PKS</span><div class="info">Dapil 2 · Komisi III</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block soft">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><h2>Agenda Mendatang</h2><p class="sub">Jadwal kegiatan terbuka untuk warga.</p></div>
+          <a class="more" data-page="agenda">Semua agenda →</a>
+        </div>
+        <div class="agenda-list">
+          <div class="agenda"><div class="date"><span class="d">6</span><span class="m">Des</span></div><div class="det"><b>Bazar Pangan Murah &amp; Cek Kesehatan Gratis Cikole</b><div class="loc">📍 Lapangan Warga Kel. Cikole · 08.00–12.00 WIB</div></div></div>
+          <div class="agenda"><div class="date"><span class="d">13</span><span class="m">Des</span></div><div class="det"><b>Dialog Aspirasi Warga &amp; Reses Fraksi PKS Dapil 2</b><div class="loc">📍 Aula Serbaguna Kel. Baros · 09.30–12.00 WIB</div></div></div>
+          <div class="agenda"><div class="date"><span class="d">20</span><span class="m">Des</span></div><div class="det"><b>Pelatihan Konten Digital &amp; Pemasaran UMKM Muda</b><div class="loc">📍 Sekretariat DPD PKS · 13.00–16.30 WIB</div></div></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ BERITA ============ -->
+  <section class="page" id="page-berita">
+    <div class="page-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a data-page="beranda">Beranda</a> / Berita</div>
+        <h1>Berita &amp; Dokumentasi Kegiatan</h1>
+        <p>Kabar terbaru kegiatan DPD PKS Kota Sukabumi, pelayanan warga, aktivitas Fraksi DPRD, dan opini daerah.</p>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap">
+        <div class="chips">
+          <span class="chip on">Semua</span><span class="chip">Berita Daerah</span><span class="chip">Pelayanan Masyarakat</span>
+          <span class="chip">Fraksi DPRD</span><span class="chip">Kepemudaan &amp; Perempuan</span><span class="chip">Opini</span>
+        </div>
+        <div class="news-grid">
+          <article class="card">
+            <a class="cover" data-detail"><img src="public/images/cover-pelayanan.svg" alt=""><span class="cat">Pelayanan Masyarakat</span></a>
+            <div class="body"><a data-detail><h3>DPD PKS Kota Sukabumi Gelar Bakti Sosial &amp; Layanan Kesehatan Gratis di 7 Kecamatan</h3></a><p>Ratusan warga mengikuti pemeriksaan kesehatan gratis dan pembagian paket pangan serentak di tujuh kecamatan.</p><div class="foot"><span>24 Nov 2026</span><span>Cikole</span></div></div>
+          </article>
+          <article class="card">
+            <a class="cover" data-detail"><img src="public/images/cover-fraksi.svg" alt=""><span class="cat">Fraksi DPRD</span></a>
+            <div class="body"><a data-detail><h3>Fraksi PKS DPRD Dorong Penguatan Anggaran UMKM dan Perbaikan Drainase</h3></a><p>Fraksi PKS menekankan pendampingan modal UMKM serta percepatan perbaikan saluran drainase rawan genangan.</p><div class="foot"><span>20 Nov 2026</span><span>Warudoyong</span></div></div>
+          </article>
+          <article class="card">
+            <a class="cover" data-detail"><img src="public/images/cover-pemuda.svg" alt=""><span class="cat">Kepemudaan &amp; Perempuan</span></a>
+            <div class="body"><a data-detail><h3>Forum Pemuda Sukabumi Bahas Peluang Ekonomi Kreatif dan Literasi Digital</h3></a><p>Puluhan pemuda dan pegiat komunitas berdiskusi soal ekonomi kreatif dan konten digital.</p><div class="foot"><span>14 Nov 2026</span><span>Citamiang</span></div></div>
+          </article>
+          <article class="card">
+            <a class="cover" data-detail"><img src="public/images/cover-rakerda.svg" alt=""><span class="cat">Berita Daerah</span></a>
+            <div class="body"><a data-detail><h3>Konsolidasi DPD &amp; 7 DPC Kota Sukabumi: Memperkuat Posko Aspirasi Warga</h3></a><p>Rapat koordinasi menyelaraskan standar layanan aspirasi warga di 7 kecamatan.</p><div class="foot"><span>5 Nov 2026</span><span>Baros</span></div></div>
+          </article>
+          <article class="card">
+            <a class="cover" data-detail"><img src="public/images/cover-pelayanan.svg" alt=""><span class="cat">Opini</span></a>
+            <div class="body"><a data-detail><h3>Membangun Ketahanan Keluarga dan Pendidikan Karakter di Tengah Kota</h3></a><p>Refleksi kolaborasi keluarga, sekolah, dan komunitas dalam menyiapkan generasi muda.</p><div class="foot"><span>29 Okt 2026</span><span>Lembursitu</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ DETAIL BERITA ============ -->
+  <section class="page" id="page-detail">
+    <section class="block">
+      <div class="narrow">
+        <div class="breadcrumb"><a data-page="beranda">Beranda</a> / <a data-page="berita">Berita</a> / Detail</div>
+        <span class="badge-note">Contoh halaman detail berita</span>
+        <h1 style="font-size:clamp(26px,4vw,36px);font-weight:800;line-height:1.2;margin:14px 0 0">DPD PKS Kota Sukabumi Gelar Bakti Sosial &amp; Layanan Kesehatan Gratis di 7 Kecamatan</h1>
+        <div class="article-meta">
+          <span>✍️ Humas DPD PKS Kota Sukabumi</span><span>📅 24 November 2026</span><span>🏷️ Pelayanan Masyarakat</span><span>📍 Cikole</span>
+        </div>
+        <div class="article">
+          <p class="lead">Dewan Pengurus Daerah Partai Keadilan Sejahtera (DPD PKS) Kota Sukabumi kembali menghadirkan program <strong>Pelayanan Masyarakat Terpadu</strong> yang dilaksanakan secara bertahap di tujuh kecamatan se-Kota Sukabumi.</p>
+          <p>Kegiatan ini mencakup pemeriksaan tekanan darah, pengecekan gula darah, penyuluhan gizi keluarga, serta distribusi paket pangan terjangkau bagi warga yang membutuhkan.</p>
+          <h2>Dekat dengan Kebutuhan Warga</h2>
+          <p>Ketua DPD PKS Kota Sukabumi menyampaikan bahwa kegiatan sosial semacam ini merupakan wujud komitmen partai untuk terus hadir di tengah masyarakat, bukan hanya pada momentum elektoral semata.</p>
+          <blockquote>"Politik pelayanan harus dirasakan manfaatnya langsung oleh warga di tingkat kelurahan dan kecamatan, terutama untuk isu kesehatan dasar dan ketahanan keluarga."</blockquote>
+          <h2>Jadwal di 7 Kecamatan</h2>
+          <ul><li>Cikole, Citamiang, dan Warudoyong — pekan pertama</li><li>Gunungpuyuh dan Lembursitu — pekan kedua</li><li>Cibeureum dan Baros — pekan ketiga</li></ul>
+          <p>Warga dapat memantau jadwal lengkap melalui halaman <a data-page="agenda" style="color:var(--orange);font-weight:600">Agenda</a>.</p>
+        </div>
+        <div style="margin-top:28px"><a class="btn ghost" data-page="berita">← Kembali ke daftar berita</a></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ FRAKSI ============ -->
+  <section class="page" id="page-fraksi">
+    <div class="page-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a data-page="beranda">Beranda</a> / Fraksi DPRD</div>
+        <h1>Fraksi PKS DPRD Kota Sukabumi</h1>
+        <p>Perwakilan rakyat yang mengawal kebijakan daerah dan anggaran publik agar berpihak pada pendidikan, ekonomi rakyat, dan UMKM.</p>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap">
+        <div class="fraksi-grid">
+          <div class="member"><div class="avatar"><img src="public/images/dewan-placeholder.svg" alt=""></div><div>
+            <b>H. Danny Ramdhani</b><span class="role">Ketua Fraksi PKS</span>
+            <div class="info">Dapil 1 (Cikole &amp; Citamiang) · Komisi I — Pemerintahan &amp; Hukum · 2024–2029</div>
+            <div class="bio">Mengawal tata kelola pemerintahan yang bersih, pelayanan publik berbasis kelurahan, serta perlindungan warga.</div>
+            <ul class="focus"><li>Reformasi Layanan Publik</li><li>Transparansi Anggaran Daerah</li><li>Penataan Ruang &amp; Lingkungan</li></ul>
+          </div></div>
+          <div class="member"><div class="avatar"><img src="public/images/dewan-placeholder.svg" alt=""></div><div>
+            <b>Ir. Fahmi Alamsyah</b><span class="role">Anggota Fraksi PKS</span>
+            <div class="info">Dapil 3 (Gunungpuyuh &amp; Warudoyong) · Komisi II — Ekonomi, UMKM &amp; Infrastruktur</div>
+            <div class="bio">Fokus penguatan UMKM, revitalisasi pasar rakyat, serta penanganan drainase kawasan perkotaan.</div>
+            <ul class="focus"><li>Pengembangan UMKM &amp; Ekonomi Kreatif</li><li>Revitalisasi Infrastruktur Drainase</li><li>Lapangan Kerja Pemuda</li></ul>
+          </div></div>
+          <div class="member"><div class="avatar"><img src="public/images/dewan-placeholder.svg" alt=""></div><div>
+            <b>Hj. Nurul Hidayah, M.Pd.</b><span class="role">Sekretaris Fraksi PKS</span>
+            <div class="info">Dapil 2 (Baros, Cibeureum &amp; Lembursitu) · Komisi III — Pendidikan, Kesehatan &amp; Kesejahteraan</div>
+            <div class="bio">Memperjuangkan akses beasiswa, layanan puskesmas, serta program ketahanan keluarga dan pemberdayaan perempuan.</div>
+            <ul class="focus"><li>Pendidikan &amp; Beasiswa Warga</li><li>Layanan Kesehatan Ibu &amp; Anak</li><li>Pemberdayaan Perempuan &amp; RKI</li></ul>
+          </div></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ AGENDA ============ -->
+  <section class="page" id="page-agenda">
+    <div class="page-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a data-page="beranda">Beranda</a> / Agenda</div>
+        <h1>Agenda DPD &amp; DPC Kota Sukabumi</h1>
+        <p>Jadwal kegiatan pelayanan warga, dialog publik, serta agenda resmi DPD dan 7 DPC se-Kota Sukabumi.</p>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Agenda Mendatang</h2><p class="sub">Kegiatan terbuka yang bisa diikuti warga.</p></div></div>
+        <div class="agenda-list">
+          <div class="agenda"><div class="date"><span class="d">6</span><span class="m">Des</span></div><div class="det"><b>Bazar Pangan Murah &amp; Cek Kesehatan Gratis Cikole</b><p>Pemeriksaan tekanan darah, gula darah, dan bazar paket pangan bersubsidi.</p><div class="loc">📍 Lapangan Warga Kel. Cikole · 08.00–12.00 WIB · DPD &amp; DPC PKS Cikole</div></div></div>
+          <div class="agenda"><div class="date"><span class="d">13</span><span class="m">Des</span></div><div class="det"><b>Dialog Aspirasi Warga &amp; Reses Fraksi PKS Dapil 2</b><p>Forum penyerapan aspirasi langsung bersama anggota Fraksi PKS DPRD.</p><div class="loc">📍 Aula Serbaguna Kel. Baros · 09.30–12.00 WIB · Fraksi PKS DPRD</div></div></div>
+          <div class="agenda"><div class="date"><span class="d">20</span><span class="m">Des</span></div><div class="det"><b>Pelatihan Konten Digital &amp; Pemasaran UMKM Muda Sukabumi</b><p>Lokakarya foto produk, strategi media sosial, dan pengurusan NIB.</p><div class="loc">📍 Sekretariat DPD PKS Kota Sukabumi · 13.00–16.30 WIB</div></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="block soft">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Arsip Kegiatan Selesai</h2></div></div>
+        <div class="agenda-list">
+          <div class="agenda"><div class="date past"><span class="d">18</span><span class="m">Okt</span></div><div class="det"><b>Rapat Koordinasi Daerah &amp; Peluncuran Posko Siaga Bencana</b><p>Konsolidasi pengurus DPD bersama 7 DPC dan pengukuhan tim relawan siaga bencana.</p><div class="loc">📍 Gedung Pertemuan Kota Sukabumi · 08.30–15.00 WIB</div></div></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ PUBLIKASI ============ -->
+  <section class="page" id="page-publikasi">
+    <div class="page-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a data-page="beranda">Beranda</a> / Publikasi</div>
+        <h1>Publikasi &amp; Dokumen Publik</h1>
+        <p>Buletin, rilis pers, dan dokumen publik resmi DPD PKS Kota Sukabumi.</p>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap">
+        <div class="pub-grid">
+          <div class="pub"><span class="tag">Buletin</span><h3>Buletin Pelayanan Warga Edisi Triwulan IV</h3><p>Rekapitulasi kegiatan bakti sosial, layanan ambulans gratis, dan agenda reses di 7 kecamatan.</p><div class="date">10 November 2026</div></div>
+          <div class="pub"><span class="tag">Dokumen Publik</span><h3>Panduan Kanal Aspirasi &amp; PPID Lokal</h3><p>Tata cara penyampaian aspirasi dan permohonan informasi publik daerah.</p><div class="date">25 Oktober 2026</div></div>
+          <div class="pub"><span class="tag">Rilis Pers</span><h3>Catatan Fraksi PKS Terhadap Rancangan APBD</h3><p>Pandangan Fraksi PKS mengenai prioritas anggaran pendidikan, kesehatan, dan UMKM.</p><div class="date">20 November 2026</div></div>
+        </div>
+      </div>
+    </section>
+    <section class="block soft">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Tautan Resmi</h2></div></div>
+        <div class="quick">
+          <a href="https://pks.id" target="_blank" rel="noopener"><span class="ic">🌐</span><b>Portal PKS</b><span>pks.id</span></a>
+          <a href="https://daftar.pks.id" target="_blank" rel="noopener"><span class="ic">🪪</span><b>Daftar Anggota</b><span>daftar.pks.id</span></a>
+          <a href="https://join.pks.id" target="_blank" rel="noopener"><span class="ic">🤝</span><b>Relawan</b><span>join.pks.id</span></a>
+          <a href="https://fraksi.pks.id" target="_blank" rel="noopener"><span class="ic">🏛️</span><b>Fraksi Pusat</b><span>fraksi.pks.id</span></a>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ TENTANG ============ -->
+  <section class="page" id="page-tentang">
+    <div class="page-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a data-page="beranda">Beranda</a> / Tentang</div>
+        <h1>Tentang DPD PKS Kota Sukabumi</h1>
+        <p>Visi, misi, struktur pengurus, dan jaringan 7 DPC kecamatan se-Kota Sukabumi.</p>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap">
+        <div class="two-col">
+          <div class="panel">
+            <h3>Visi</h3>
+            <p style="color:var(--slate);font-size:14.5px">Menjadi partai pelopor dalam melayani, memberdayakan, dan mengadvokasi kepentingan masyarakat Kota Sukabumi secara bersih, peduli, dan profesional.</p>
+            <h3 style="margin-top:20px">Misi</h3>
+            <ul>
+              <li>Pelayanan sosial, kesehatan, dan tanggap bencana yang dekat dan cepat di 7 kecamatan.</li>
+              <li>Mengawal kebijakan daerah dan anggaran publik melalui Fraksi PKS DPRD.</li>
+              <li>Membuka ruang partisipasi pemuda, perempuan, dan komunitas lokal.</li>
+              <li>Tata kelola organisasi yang transparan dan responsif terhadap aspirasi warga.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Struktur Pengurus DPD</h3>
+            <div class="officers">
+              <div class="officer"><b>H. Ahmad Fauzi</b><span>Ketua DPD</span></div>
+              <div class="officer"><b>Rahmat Hidayat, S.Pd.</b><span>Sekretaris Umum</span></div>
+              <div class="officer"><b>Hj. Siti Aminah, S.E.</b><span>Bendahara Umum</span></div>
+              <div class="officer"><b>Dedi Kurniawan</b><span>Ketua Bidang Humas &amp; Media</span></div>
+            </div>
+            <p style="font-size:12.5px;color:var(--muted);margin-top:14px">* Nama &amp; jabatan masih contoh — perbarui via CMS.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="block soft">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Jaringan 7 DPC Kecamatan</h2><p class="sub">Posko pelayanan warga di setiap kecamatan.</p></div></div>
+        <div class="dpc-grid">
+          <div class="dpc"><b>Cikole</b><span class="ketua">Ust. Hendra Wijaya</span><p>Kel. Cikole, Kec. Cikole</p><div class="jadwal">🕐 Layanan warga Selasa &amp; Kamis, 09.00–14.00</div></div>
+          <div class="dpc"><b>Citamiang</b><span class="ketua">Budi Santoso</span><p>Kel. Nanggeleng, Kec. Citamiang</p><div class="jadwal">🕐 Posko pelayanan Rabu &amp; Sabtu</div></div>
+          <div class="dpc"><b>Warudoyong</b><span class="ketua">Asep Saepulloh</span><p>Kel. Benteng, Kec. Warudoyong</p><div class="jadwal">🕐 Konsultasi warga Senin &amp; Kamis</div></div>
+          <div class="dpc"><b>Gunungpuyuh</b><span class="ketua">Dadan Ramdani</span><p>Kel. Karangtengah, Kec. Gunungpuyuh</p><div class="jadwal">🕐 Ambulans &amp; sosial 24 jam via WhatsApp</div></div>
+          <div class="dpc"><b>Lembursitu</b><span class="ketua">Taufik Hidayat</span><p>Kel. Situ Mekar, Kec. Lembursitu</p><div class="jadwal">🕐 Layanan &amp; pendampingan UMKM tiap Jumat</div></div>
+          <div class="dpc"><b>Cibeureum</b><span class="ketua">Yusuf Maulana</span><p>Kel. Babakan, Kec. Cibeureum</p><div class="jadwal">🕐 Klinik aspirasi warga tiap akhir pekan</div></div>
+          <div class="dpc"><b>Baros</b><span class="ketua">Rizki Pratama</span><p>Kel. Baros, Kec. Baros</p><div class="jadwal">🕐 Posko pelayanan Senin, Rabu, Jumat</div></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ KONTAK ============ -->
+  <section class="page" id="page-kontak">
+    <div class="page-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a data-page="beranda">Beranda</a> / Kontak</div>
+        <h1>Hubungi Kami</h1>
+        <p>Sampaikan aspirasi, usulan, atau kunjungi sekretariat DPD PKS Kota Sukabumi.</p>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="contact-item"><div class="ic">📍</div><b>Alamat</b><span>Jl. Contoh Sekretariat DPD No. 8, Kec. Cikole, Kota Sukabumi</span></div>
+          <div class="contact-item"><div class="ic">📞</div><b>Telepon</b><span>(0266) 000-000</span></div>
+          <div class="contact-item"><div class="ic">✉️</div><b>Email</b><span>humas@pkskotasukabumi.or.id</span></div>
+          <div class="contact-item"><div class="ic">🕐</div><b>Jam Layanan</b><span>Senin – Jumat, 08.30 – 16.00 WIB</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="block soft">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Form Aspirasi Warga</h2><p class="sub">Sampaikan usulan dan keluhan — akan diteruskan ke pengurus dan Fraksi PKS DPRD.</p></div></div>
+        <form class="form" onsubmit="alert('Draft: form ini belum aktif.');return false;">
+          <div class="row">
+            <div class="field"><label>Nama Lengkap</label><input type="text" placeholder="Nama Anda"></div>
+            <div class="field"><label>No. WhatsApp</label><input type="tel" placeholder="08xxxxxxxxxx"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>Kecamatan</label><select><option value="">— Pilih kecamatan —</option><option>Cikole</option><option>Citamiang</option><option>Warudoyong</option><option>Gunungpuyuh</option><option>Lembursitu</option><option>Cibeureum</option><option>Baros</option></select></div>
+            <div class="field"><label>Topik</label><select><option value="">— Pilih topik —</option><option>Pelayanan Sosial &amp; Kesehatan</option><option>Usulan Infrastruktur</option><option>Pendidikan &amp; Beasiswa</option><option>UMKM &amp; Ekonomi</option><option>Lainnya</option></select></div>
+          </div>
+          <div class="field"><label>Isi Aspirasi</label><textarea placeholder="Tulis usulan atau keluhan Anda…"></textarea></div>
+          <button type="submit" class="btn">Kirim Aspirasi</button>
+        </form>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ GABUNG ============ -->
+  <section class="page" id="page-gabung">
+    <div class="page-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a data-page="beranda">Beranda</a> / Gabung</div>
+        <h1>Gabung Bersama Kami</h1>
+        <p>Mari bergabung sebagai relawan, anggota, atau mitra program pelayanan warga Kota Sukabumi.</p>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap">
+        <div class="pub-grid">
+          <div class="pub"><span class="tag">Relawan</span><h3>Relawan Pelayanan Warga</h3><p>Ikut serta dalam bakti sosial, posko bencana, dan layanan kesehatan gratis di 7 kecamatan.</p></div>
+          <div class="pub"><span class="tag">Anggota</span><h3>Pendaftaran Anggota</h3><p>Menjadi bagian dari kader PKS melalui jalur pendaftaran resmi partai.</p></div>
+          <div class="pub"><span class="tag">Mitra</span><h3>Mitra Komunitas &amp; UMKM</h3><p>Kolaborasi program ekonomi kreatif, kepemudaan, dan pemberdayaan masyarakat.</p></div>
+        </div>
+        <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
+          <a href="https://join.pks.id" target="_blank" rel="noopener" class="btn">Daftar Relawan →</a>
+          <a href="https://daftar.pks.id" target="_blank" rel="noopener" class="btn ghost">Daftar Anggota →</a>
+          <a class="btn ghost" data-page="kontak">Hubungi Pengurus</a>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="brand">
+        <a class="logo" data-page="beranda">
+          <span class="logo-badge">PKS</span>
+          <span class="logo-text"><b>Dewan Pengurus Daerah</b><em>Partai Keadilan Sejahtera Kota Sukabumi</em></span>
+        </a>
+        <p>Portal resmi DPD PKS Kota Sukabumi — Bersama melayani warga, menghadirkan pelayanan yang dekat dan solusi bagi masyarakat.</p>
+      </div>
+      <div class="fcol">
+        <b>Menu</b>
+        <a data-page="beranda">Beranda</a>
+        <a data-page="berita">Berita</a>
+        <a data-page="fraksi">Fraksi DPRD</a>
+        <a data-page="agenda">Agenda</a>
+      </div>
+      <div class="fcol">
+        <b>Lainnya</b>
+        <a data-page="publikasi">Publikasi</a>
+        <a data-page="tentang">Tentang Kami</a>
+        <a data-page="kontak">Kontak</a>
+        <a data-page="gabung">Gabung Relawan</a>
+      </div>
+      <div class="fcol">
+        <b>Media Sosial</b>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">YouTube</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+    <div class="foot-bot">© 2026 DPD PKS Kota Sukabumi · Draft untuk review pengurus</div>
+  </div>
+</footer>
+
+<script>
+  // Navigasi tab: tiap menu menampilkan satu "halaman" (section) saja.
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(function (p) {
+      p.classList.remove('active');
+    });
+    var target = document.getElementById('page-' + id);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('[data-page]').forEach(function (el) {
+      el.classList.toggle('active', el.getAttribute('data-page') === id);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('[data-page]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      showPage(el.getAttribute('data-page'));
+    });
+  });
+
+  // Kartu berita -> buka halaman detail (contoh).
+  document.querySelectorAll('[data-detail]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      showPage('detail');
+    });
+  });
+</script>
+
+</body>
+</html>

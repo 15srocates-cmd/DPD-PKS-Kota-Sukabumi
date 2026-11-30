@@ -1,0 +1,244 @@
+/* ============================================================
+   Draft website DPD PKS Kota Sukabumi — shared stylesheet
+   ============================================================ */
+:root{
+  --orange:#fe5000;
+  --orange-hover:#e04600;
+  --orange-soft:#fff3ed;
+  --dark:#111827;
+  --slate:#334155;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --bg-soft:#f8fafc;
+  --radius:14px;
+  --shadow:0 1px 3px rgba(17,24,39,.06),0 8px 24px rgba(17,24,39,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--dark);background:#fff;line-height:1.6;
+  -webkit-font-smoothing:antialiased;display:flex;min-height:100vh;flex-direction:column;
+}
+main{flex:1}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px;margin:0 auto;padding:0 20px}
+
+/* Banner draft */
+.draft-bar{
+  background:var(--dark);color:#fff;text-align:center;
+  font-size:13px;padding:8px 16px;letter-spacing:.2px;
+}
+.draft-bar b{color:#ffb28a}
+
+/* Navbar */
+header.nav{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-badge{
+  width:40px;height:40px;border-radius:50%;background:var(--orange);
+  color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;letter-spacing:.5px;
+}
+.logo-text{display:flex;flex-direction:column;line-height:1.15}
+.logo-text b{font-size:14.5px;color:var(--dark)}
+.logo-text em{font-style:normal;font-size:11.5px;color:var(--orange);font-weight:600}
+nav.links{display:flex;align-items:center;gap:22px}
+nav.links a{font-size:14px;font-weight:600;color:var(--slate);transition:color .15s}
+nav.links a:hover{color:var(--orange)}
+nav.links a.active{color:var(--orange)}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;background:var(--orange);color:#fff;
+  font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;
+  transition:background .15s;white-space:nowrap;
+}
+.btn:hover{background:var(--orange-hover)}
+.btn.ghost{background:transparent;color:var(--dark);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--orange);color:var(--orange)}
+.btn.sm{padding:7px 14px;font-size:13px}
+
+/* Hero */
+section.hero{
+  background:linear-gradient(135deg,var(--orange-soft) 0%,#fff 60%);
+  border-bottom:1px solid var(--line);padding:64px 0 72px;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:7px;background:var(--orange);color:#fff;
+  font-size:12px;font-weight:700;padding:5px 13px;border-radius:999px;letter-spacing:.4px;
+}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;font-weight:800;margin:18px 0 14px;letter-spacing:-.5px}
+.hero h1 span{color:var(--orange)}
+.hero p.lead{color:var(--muted);font-size:17px;max-width:640px}
+.hero .actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:26px;margin-top:38px;flex-wrap:wrap}
+.hero-meta .m{display:flex;align-items:center;gap:10px;color:var(--slate);font-size:14px}
+.hero-meta .dot{width:9px;height:9px;border-radius:50%;background:var(--orange)}
+
+/* Page head (halaman dalam) */
+.page-head{
+  background:linear-gradient(135deg,var(--orange-soft) 0%,#fff 70%);
+  border-bottom:1px solid var(--line);padding:40px 0;
+}
+.page-head h1{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.4px;margin:8px 0 8px}
+.page-head p{color:var(--muted);font-size:15.5px;max-width:640px}
+.breadcrumb{font-size:13px;color:var(--muted)}
+.breadcrumb a{color:var(--orange);font-weight:600}
+.breadcrumb a:hover{text-decoration:underline}
+
+/* Sections umum */
+section.block{padding:56px 0}
+section.block.soft{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:-.3px}
+.sec-head .sub{color:var(--muted);font-size:14.5px;max-width:520px}
+.sec-head .more{font-size:14px;font-weight:700;color:var(--orange);white-space:nowrap}
+.sec-head .more:hover{text-decoration:underline}
+
+/* Akses cepat */
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.quick a{
+  display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);
+  border-radius:var(--radius);background:#fff;transition:all .15s;
+}
+.quick a:hover{border-color:var(--orange);box-shadow:var(--shadow);transform:translateY(-2px)}
+.quick .ic{width:40px;height:40px;border-radius:10px;background:var(--orange-soft);display:flex;align-items:center;justify-content:center;font-size:20px}
+.quick b{font-size:15px}
+.quick span{font-size:13px;color:var(--muted)}
+
+/* Kartu berita */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:all .15s}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.card .cover{height:150px;position:relative;display:flex;align-items:flex-end;padding:12px}
+.card .cover .cat{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.95);color:var(--dark);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card h3{font-size:16px;font-weight:700;line-height:1.35}
+.card p{font-size:13.5px;color:var(--muted)}
+.card .foot{margin-top:auto;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.card.featured{grid-column:1 / -1;display:grid;grid-template-columns:1.2fr 1fr}
+.card.featured .cover{height:100%;min-height:220px}
+.card.featured .body{padding:24px;justify-content:center}
+.card.featured h3{font-size:20px}
+
+/* Chips filter */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.chip{
+  border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13.5px;
+  font-weight:600;color:var(--slate);background:#fff;transition:all .15s;
+}
+.chip:hover{border-color:var(--orange);color:var(--orange)}
+.chip.on{background:var(--orange);border-color:var(--orange);color:#fff}
+
+/* Fraksi */
+.fraksi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.member{display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.avatar{width:62px;height:62px;border-radius:12px;background:var(--orange-soft);color:var(--orange);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.member b{font-size:15px;display:block}
+.member .role{font-size:12.5px;font-weight:700;color:var(--orange)}
+.member .info{font-size:13px;color:var(--muted);margin-top:5px}
+.member .bio{font-size:13px;color:var(--slate);margin-top:8px}
+.member ul.focus{margin-top:8px;padding-left:18px}
+.member ul.focus li{font-size:12.5px;color:var(--slate)}
+
+/* Agenda */
+.agenda-list{display:flex;flex-direction:column;gap:12px}
+.agenda{display:flex;gap:18px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.agenda .date{
+  min-width:64px;text-align:center;background:var(--orange);color:#fff;border-radius:10px;
+  padding:10px 8px;font-weight:700;line-height:1.1;
+}
+.agenda .date .d{font-size:22px;display:block}
+.agenda .date .m{font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.agenda .date.past{background:#94a3b8}
+.agenda .det{flex:1}
+.agenda .det b{font-size:15px}
+.agenda .det p{font-size:13px;color:var(--muted)}
+.agenda .det .loc{font-size:12.5px;color:var(--slate);margin-top:2px}
+
+/* Publikasi */
+.pub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.pub{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.pub .tag{display:inline-block;font-size:11px;font-weight:700;background:var(--orange-soft);color:var(--orange);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.pub h3{font-size:15px;line-height:1.35}
+.pub p{font-size:13px;color:var(--muted);margin-top:6px}
+.pub .date{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* Visi misi & pengurus */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.panel h3{font-size:18px;font-weight:800;margin-bottom:12px}
+.panel ol,.panel ul{list-style-position:inside}
+.panel li{margin-bottom:8px;font-size:14.5px;color:var(--slate)}
+.officers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.officer{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.officer b{font-size:14px;display:block}
+.officer span{font-size:12.5px;color:var(--muted)}
+
+/* Direktori DPC */
+.dpc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.dpc{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.dpc b{font-size:15px;display:block}
+.dpc .ketua{font-size:12.5px;font-weight:700;color:var(--orange)}
+.dpc p{font-size:13px;color:var(--muted);margin-top:6px}
+.dpc .jadwal{font-size:12.5px;color:var(--slate);margin-top:6px}
+
+/* Kontak */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.contact-item{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.contact-item .ic{font-size:22px}
+.contact-item b{display:block;font-size:14px;margin-top:8px}
+.contact-item span{font-size:13.5px;color:var(--muted)}
+
+/* Form aspirasi */
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:13.5px;font-weight:700}
+.field input,.field select,.field textarea{
+  border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;
+  font:inherit;font-size:14px;color:var(--dark);background:#fff;width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--orange)}
+.field textarea{min-height:120px;resize:vertical}
+
+/* Prosa artikel (detail berita) */
+.article{font-size:16px;color:var(--slate);line-height:1.8}
+.article h2{font-size:22px;font-weight:800;color:var(--dark);margin:28px 0 10px}
+.article h3{font-size:18px;font-weight:700;color:var(--dark);margin:24px 0 8px}
+.article p{margin-bottom:16px}
+.article ul,.article ol{margin:0 0 16px 20px}
+.article li{margin-bottom:6px}
+.article blockquote{
+  border-left:4px solid var(--orange);background:var(--orange-soft);
+  padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;font-style:italic;color:var(--dark);
+}
+.article .lead{font-size:18px;color:var(--dark);font-weight:600}
+.article-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+.badge-note{
+  display:inline-block;background:var(--orange-soft);color:var(--orange);
+  font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;
+}
+
+/* Footer */
+footer{background:var(--dark);color:#cbd5e1;padding:48px 0 32px;margin-top:auto}
+footer .foot-top{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid #1f2937}
+footer .brand{max-width:360px}
+footer .brand .logo-text b{color:#fff}
+footer .brand p{font-size:13.5px;color:#9ca3af;margin-top:12px}
+footer .fcol b{display:block;color:#fff;font-size:14px;margin-bottom:10px}
+footer .fcol a{display:block;font-size:13.5px;color:#9ca3af;margin-bottom:6px}
+footer .fcol a:hover{color:var(--orange)}
+footer .foot-bot{margin-top:24px;font-size:13px;color:#6b7280;text-align:center}
+
+@media(max-width:760px){
+  nav.links{display:none}
+  .card.featured{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .officers{grid-template-columns:1fr}
+  .form .row{grid-template-columns:1fr}
+}

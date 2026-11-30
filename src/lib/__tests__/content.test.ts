@@ -1,0 +1,97 @@
+import { describe, expect, it } from "vitest";
+import {
+  getAllAgendas,
+  getAllNews,
+  getDpcDirectory,
+  getFraksiMembers,
+  getPastAgendas,
+  getPublications,
+  getSiteSettings,
+  getUpcomingAgendas,
+} from "../content";
+import { aspirasiInputSchema } from "../schemas";
+import { buildWhatsAppUrl, formatTanggalIndonesia, sanitizePhoneForWa } from "../utils";
+
+describe("Seed Content & Schema Integrity", () => {
+  it("loads and validates site settings", async () => {
+    const settings = await getSiteSettings();
+    expect(settings.organizationName).toContain("Kota Sukabumi");
+    expect(settings.centralLinks.registerMember).toBe("https://daftar.pks.id");
+    expect(settings.centralLinks.joinVolunteer).toBe("https://join.pks.id");
+  });
+
+  it("loads all 7 DPC branches in Kota Sukabumi", async () => {
+    const branches = await getDpcDirectory();
+    expect(branches).toHaveLength(7);
+    expect(branches.map((b) => b.kecamatan)).toContain("Cikole");
+    expect(branches.map((b) => b.kecamatan)).toContain("Baros");
+  });
+
+  it("loads fraksi members and news sorted descending by date", async () => {
+    const [members, news] = await Promise.all([getFraksiMembers(), getAllNews()]);
+    expect(members.length).toBeGreaterThanOrEqual(3);
+    expect(news.length).toBeGreaterThanOrEqual(5);
+
+    for (let i = 1; i < news.length; i += 1) {
+      expect(news[i - 1].publishedAt >= news[i].publishedAt).toBe(true);
+    }
+  });
+
+  it("filters news by category and search query", async () => {
+    const fraksiNews = await getAllNews({ category: "Fraksi DPRD" });
+    expect(fraksiNews.length).toBeGreaterThan(0);
+    expect(fraksiNews.every((item) => item.category === "Fraksi DPRD")).toBe(true);
+
+    const searchResult = await getAllNews({ query: "UMKM" });
+    expect(searchResult.length).toBeGreaterThan(0);
+  });
+
+  it("splits upcoming and past agendas based on reference date", async () => {
+    const [all, upcoming, past] = await Promise.all([
+      getAllAgendas(),
+      getUpcomingAgendas(undefined, "2026-11-28"),
+      getPastAgendas("2026-11-28"),
+    ]);
+
+    expect(all.length).toBeGreaterThanOrEqual(4);
+    expect(upcoming.every((item) => item.eventDate >= "2026-11-28")).toBe(true);
+    expect(past.every((item) => item.eventDate < "2026-11-28")).toBe(true);
+  });
+
+  it("loads publications", async () => {
+    const pubs = await getPublications();
+    expect(pubs.length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("Aspirasi Validation & Helpers", () => {
+  it("accepts valid aspirasi payload and rejects honeypot spam", () => {
+    const valid = aspirasiInputSchema.safeParse({
+      name: "Warga Sukabumi",
+      kecamatan: "Cikole",
+      contact: "081234567890",
+      topic: "UMKM & Lapangan Kerja",
+      message: "Mohon pendampingan pengurusan NIB untuk pelaku usaha kuliner di Cikole.",
+      website: "",
+    });
+    expect(valid.success).toBe(true);
+
+    const spam = aspirasiInputSchema.safeParse({
+      name: "Bot",
+      kecamatan: "Cikole",
+      contact: "081234567890",
+      topic: "Lainnya",
+      message: "Pesan spam panjang lebih dari lima belas karakter",
+      website: "http://spam.example",
+    });
+    expect(spam.success).toBe(false);
+  });
+
+  it("formats Indonesian dates and WhatsApp URLs correctly", () => {
+    expect(formatTanggalIndonesia("2026-11-24")).toBe("24 November 2026");
+    expect(sanitizePhoneForWa("0812-3456-7890")).toBe("6281234567890");
+    expect(buildWhatsAppUrl("081234567890", "Halo Sukabumi")).toContain(
+      "https://wa.me/6281234567890?text="
+    );
+  });
+});

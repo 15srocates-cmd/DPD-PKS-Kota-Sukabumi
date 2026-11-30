@@ -1,0 +1,50 @@
+{
+  "organizationName": "DPD PKS Kota Sukabumi",
+  "tagline": "Bersama Melayani Warga Kota Sukabumi",
+  "description": "Portal resmi Dewan Pengurus Daerah Partai Keadilan Sejahtera (DPD PKS) Kota Sukabumi. Pusat informasi program daerah, kabar pelayanan masyarakat, kinerja Fraksi DPRD, dan kanal aspirasi warga.",
+  "address": "Jl. Contoh Sekretariat DPD No. 8, Kec. Cikole, Kota Sukabumi, Jawa Barat 43111 (Silakan perbarui dengan alamat resmi kantor DPD)",
+  "phone": "(0266) 000-000",
+  "whatsapp": "6281200000000",
+  "email": "humas@pkskotasukabumi.or.id",
+  "serviceHours": "Senin – Jumat, 08.30 – 16.00 WIB",
+  "mapEmbedUrl": "",
+  "vision": "Menjadi partai pelopor dalam melayani, memberdayakan, dan mengadvokasi kepentingan masyarakat Kota Sukabumi secara bersih, peduli, dan profesional.",
+  "missions": [
+    "Menghadirkan pelayanan sosial, kesehatan, dan tanggap bencana yang dekat dan cepat di seluruh 7 kecamatan Kota Sukabumi.",
+    "Mengawal kebijakan daerah dan anggaran publik melalui Fraksi PKS DPRD Kota Sukabumi agar berpihak pada pendidikan, ekonomi rakyat, dan UMKM.",
+    "Membuka ruang partisipasi aktif generasi muda, perempuan, dan komunitas lokal dalam pembangunan Kota Sukabumi.",
+    "Menyelenggarakan tata kelola organisasi yang transparan, akuntabel, dan responsif terhadap aspirasi warga."
+  ],
+  "officers": [
+    {
+      "role": "Ketua DPD",
+      "name": "H. Ahmad Fauzi (Contoh — Perbarui via CMS)"
+    },
+    {
+      "role": "Sekretaris Umum",
+      "name": "Rahmat Hidayat, S.Pd. (Contoh — Perbarui via CMS)"
+    },
+    {
+      "role": "Bendahara Umum",
+      "name": "Hj. Siti Aminah, S.E. (Contoh — Perbarui via CMS)"
+    },
+    {
+      "role": "Ketua Bidang Humas & Media",
+      "name": "Dedi Kurniawan (Contoh — Perbarui via CMS)"
+    }
+  ],
+  "socials": {
+    "instagram": "https://instagram.com",
+    "facebook": "https://facebook.com",
+    "youtube": "https://youtube.com",
+    "x": "https://x.com",
+    "tiktok": "https://tiktok.com"
+  },
+  "centralLinks": {
+    "mainPortal": "https://pks.id",
+    "registerMember": "https://daftar.pks.id",
+    "joinVolunteer": "https://join.pks.id",
+    "centralFraksi": "https://fraksi.pks.id",
+    "downloads": "https://pks.id/publikasi"
+  }
+}
