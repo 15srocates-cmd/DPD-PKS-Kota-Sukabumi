@@ -56,3 +56,14 @@ export function buildWhatsAppUrl(phone: string, message: string): string {
   const cleanPhone = sanitizePhoneForWa(phone);
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 }
+
+/**
+ * Tambahkan basePath (untuk deploy di subpath seperti GitHub Pages) ke URL
+ * aset/gambar lokal. URL absolut (http/https/data) dibiarkan apa adanya.
+ */
+export function withBasePath(path: string): string {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  if (!base || !path) return path;
+  if (/^(https?:|data:|blob:|#)/.test(path)) return path;
+  return path.startsWith("/") ? `${base}${path}` : `${base}/${path}`;
+}

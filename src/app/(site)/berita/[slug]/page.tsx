@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { ArrowLeft, Calendar, Clock, MapPin, User } from "lucide-react";
 import { getAllNews, getNewsBySlug } from "@/lib/content";
-import { formatTanggalIndonesia } from "@/lib/utils";
+import { formatTanggalIndonesia, withBasePath } from "@/lib/utils";
 import { ShareButtons } from "@/components/common/ShareButtons";
 import { NewsCard } from "@/components/cards/NewsCard";
 
@@ -108,7 +108,7 @@ export default async function BeritaDetailPage({ params }: BeritaDetailPageProps
 
       <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
         <Image
-          src={article.coverImage}
+          src={withBasePath(article.coverImage)}
           alt={article.title}
           fill
           priority

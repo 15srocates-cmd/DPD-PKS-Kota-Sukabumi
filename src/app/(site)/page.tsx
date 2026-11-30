@@ -16,7 +16,7 @@ import {
   getSiteSettings,
   getUpcomingAgendas,
 } from "@/lib/content";
-import { formatTanggalIndonesia } from "@/lib/utils";
+import { formatTanggalIndonesia, withBasePath } from "@/lib/utils";
 import { NewsCard } from "@/components/cards/NewsCard";
 import { AgendaCard } from "@/components/cards/AgendaCard";
 import { DewanCard } from "@/components/cards/DewanCard";
@@ -76,7 +76,7 @@ export default async function HomePage() {
               >
                 <div className="relative aspect-[16/9] w-full">
                   <Image
-                    src={heroMain.coverImage}
+                    src={withBasePath(heroMain.coverImage)}
                     alt={heroMain.title}
                     fill
                     priority

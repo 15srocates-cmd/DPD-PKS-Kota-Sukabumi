@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { DewanMember } from "@/lib/schemas";
+import { withBasePath } from "@/lib/utils";
 
 interface DewanCardProps {
   member: DewanMember;
@@ -14,7 +15,7 @@ export function DewanCard({ member }: DewanCardProps) {
     >
       <div className="relative aspect-[5/4] overflow-hidden bg-slate-100">
         <Image
-          src={member.photo}
+          src={withBasePath(member.photo)}
           alt={member.name}
           fill
           className="object-cover object-top transition-transform duration-300 group-hover:scale-105"

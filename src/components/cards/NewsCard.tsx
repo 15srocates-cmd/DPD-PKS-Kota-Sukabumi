@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Calendar, Clock } from "lucide-react";
 import type { NewsSummary } from "@/lib/schemas";
-import { formatTanggalIndonesia } from "@/lib/utils";
+import { formatTanggalIndonesia, withBasePath } from "@/lib/utils";
 
 interface NewsCardProps {
   article: NewsSummary;
@@ -13,7 +13,7 @@ export function NewsCard({ article }: NewsCardProps) {
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md">
       <Link href={`/berita/${article.slug}`} className="relative aspect-[16/9] overflow-hidden bg-slate-100">
         <Image
-          src={article.coverImage}
+          src={withBasePath(article.coverImage)}
           alt={article.title}
           fill
           className="object-cover transition-transform duration-300 group-hover:scale-105"

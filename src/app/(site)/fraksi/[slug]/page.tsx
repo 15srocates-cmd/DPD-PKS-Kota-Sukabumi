@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Landmark, MessageSquareHeart } from "lucide-react";
 import { getAllNews, getFraksiMemberBySlug, getFraksiMembers } from "@/lib/content";
 import { NewsCard } from "@/components/cards/NewsCard";
+import { withBasePath } from "@/lib/utils";
 
 interface FraksiDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -50,7 +51,7 @@ export default async function FraksiDetailPage({ params }: FraksiDetailPageProps
         <div className="md:col-span-4">
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100">
             <Image
-              src={member.photo}
+              src={withBasePath(member.photo)}
               alt={member.name}
               fill
               className="object-cover object-top"

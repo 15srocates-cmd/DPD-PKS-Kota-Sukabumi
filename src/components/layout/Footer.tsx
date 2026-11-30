@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Mail, ArrowUpRight, MessageCircle } from "lucide-react";
 import type { SiteSettings } from "@/lib/schemas";
-import { buildWhatsAppUrl } from "@/lib/utils";
+import { buildWhatsAppUrl, withBasePath } from "@/lib/utils";
 
 interface FooterProps {
   settings: SiteSettings;
@@ -21,7 +21,7 @@ export function Footer({ settings }: FooterProps) {
           <div className="space-y-4">
             <div className="inline-flex rounded-xl bg-white px-3 py-2">
               <Image
-                src="/images/logo-dpd-pks.svg"
+                src={withBasePath("/images/logo-dpd-pks.svg")}
                 alt={settings.organizationName}
                 width={440}
                 height={75}
