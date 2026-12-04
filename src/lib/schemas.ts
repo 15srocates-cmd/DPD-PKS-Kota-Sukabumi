@@ -111,36 +111,38 @@ export interface PublicationItem extends PublicationData {
 }
 
 export const officerSchema = z.object({
-  role: z.string().min(2),
-  name: z.string().min(2),
+  role: z.string().default(""),
+  name: z.string().default(""),
 });
 
 export const siteSettingsSchema = z.object({
-  organizationName: z.string(),
-  tagline: z.string(),
-  description: z.string(),
-  address: z.string(),
-  phone: z.string(),
-  whatsapp: z.string(),
-  email: z.string().email(),
-  serviceHours: z.string(),
+  organizationName: z.string().default("DPD PKS Kota Sukabumi"),
+  tagline: z.string().default(""),
+  description: z.string().default(""),
+  address: z.string().default(""),
+  phone: z.string().default(""),
+  whatsapp: z.string().default(""),
+  email: z.string().default(""),
+  serviceHours: z.string().default(""),
   mapEmbedUrl: z.string().optional(),
-  vision: z.string(),
-  missions: z.array(z.string()),
-  officers: z.array(officerSchema),
-  socials: z.object({
-    instagram: z.string().optional(),
-    facebook: z.string().optional(),
-    youtube: z.string().optional(),
-    x: z.string().optional(),
-    tiktok: z.string().optional(),
-  }),
+  vision: z.string().default(""),
+  missions: z.array(z.string()).default([]),
+  officers: z.array(officerSchema).default([]),
+  socials: z
+    .object({
+      instagram: z.string().optional(),
+      facebook: z.string().optional(),
+      youtube: z.string().optional(),
+      x: z.string().optional(),
+      tiktok: z.string().optional(),
+    })
+    .default({}),
   centralLinks: z.object({
-    mainPortal: z.string().url(),
-    registerMember: z.string().url(),
-    joinVolunteer: z.string().url(),
-    centralFraksi: z.string().url(),
-    downloads: z.string().url(),
+    mainPortal: z.string().default("https://pks.id"),
+    registerMember: z.string().default("https://daftar.pks.id"),
+    joinVolunteer: z.string().default("https://join.pks.id"),
+    centralFraksi: z.string().default("https://fraksi.pks.id"),
+    downloads: z.string().default("https://pks.id/publikasi"),
   }),
 });
 
