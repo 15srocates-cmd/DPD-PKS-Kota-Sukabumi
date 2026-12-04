@@ -2,6 +2,9 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { getSiteSettings } from "@/lib/content";
 
+// Render dinamis agar perubahan dari CMS (/keystatic) di VPS langsung tampil tanpa rebuild
+export const dynamic = "force-dynamic";
+
 export default async function SiteLayout({
   children,
 }: {
