@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy, Share2 } from "lucide-react";
+import { withBasePath } from "@/lib/utils";
 
 interface ShareButtonsProps {
   title: string;
@@ -12,10 +13,11 @@ export function ShareButtons({ title, path }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
 
   const getFullUrl = () => {
+    const resolvedPath = withBasePath(path);
     if (typeof window !== "undefined") {
-      return `${window.location.origin}${path}`;
+      return `${window.location.origin}${resolvedPath}`;
     }
-    return path;
+    return resolvedPath;
   };
 
   const handleCopy = async () => {

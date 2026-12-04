@@ -103,7 +103,7 @@ export default async function KontakPage() {
           </p>
 
           <div className="mt-6">
-            <AspirasiForm />
+            <AspirasiForm whatsappNumber={settings.whatsapp} />
           </div>
         </div>
       </div>

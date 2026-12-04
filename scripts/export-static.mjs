@@ -52,11 +52,6 @@ const EDITS = [
     insert:
       'import { getAllNews, getFraksiMembers } from "@/lib/content";\n\nexport const dynamic = "force-static";',
   },
-  {
-    file: "src/app/(site)/berita/page.tsx",
-    anchor: "export const metadata: Metadata = {",
-    insert: 'export const dynamic = "force-static";\nexport const metadata: Metadata = {',
-  },
 ];
 
 function toLf(text) {

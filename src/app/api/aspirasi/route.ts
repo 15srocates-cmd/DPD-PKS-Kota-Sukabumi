@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { aspirasiInputSchema } from "@/lib/schemas";
 import { getSiteSettings } from "@/lib/content";
-import { buildWhatsAppUrl } from "@/lib/utils";
+import { buildWhatsAppUrl, formatAspirasiWhatsAppMessage } from "@/lib/utils";
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
@@ -86,14 +86,7 @@ export async function POST(request: Request) {
   }
 
   const settings = await getSiteSettings();
-  const formattedWaMessage = [
-    "*Aspirasi Warga — Web DPD PKS Kota Sukabumi*",
-    `Nama: ${data.name}`,
-    `Kecamatan: ${data.kecamatan}`,
-    `Kontak: ${data.contact}`,
-    `Topik: ${data.topic}`,
-    `Pesan: ${data.message}`,
-  ].join("\n");
+  const formattedWaMessage = formatAspirasiWhatsAppMessage(data);
 
   const whatsappUrl = buildWhatsAppUrl(settings.whatsapp, formattedWaMessage);
 

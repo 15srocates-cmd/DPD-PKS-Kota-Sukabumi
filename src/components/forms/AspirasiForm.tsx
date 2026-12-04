@@ -2,7 +2,12 @@
 
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, MessageCircle, Send, AlertCircle } from "lucide-react";
-import { KECAMATAN_SUKABUMI } from "@/lib/schemas";
+import { aspirasiInputSchema, KECAMATAN_SUKABUMI } from "@/lib/schemas";
+import {
+  buildWhatsAppUrl,
+  formatAspirasiWhatsAppMessage,
+  withBasePath,
+} from "@/lib/utils";
 
 const TOPICS = [
   "Infrastruktur & Drainase Lingkungan",
@@ -21,7 +26,11 @@ interface AspirasiResponse {
   errors?: Record<string, string[]>;
 }
 
-export function AspirasiForm() {
+interface AspirasiFormProps {
+  whatsappNumber: string;
+}
+
+export function AspirasiForm({ whatsappNumber }: AspirasiFormProps) {
   const [name, setName] = useState("");
   const [kecamatan, setKecamatan] = useState<string>(KECAMATAN_SUKABUMI[0]);
   const [contact, setContact] = useState("");
@@ -36,32 +45,77 @@ export function AspirasiForm() {
     setLoading(true);
     setResult(null);
 
+    const payload = {
+      name,
+      kecamatan,
+      contact,
+      topic,
+      message,
+      website,
+    };
+
+    // Validasi di sisi klien agar tetap bekerja pada mode static export (GitHub Pages)
+    if (website.trim().length > 0) {
+      setResult({
+        ok: true,
+        message: "Terima kasih, aspirasi Anda telah diterima.",
+      });
+      setLoading(false);
+      return;
+    }
+
+    const parsed = aspirasiInputSchema.safeParse(payload);
+    if (!parsed.success) {
+      setResult({
+        ok: false,
+        message: "Mohon periksa kembali isian formulir Anda.",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      setLoading(false);
+      return;
+    }
+
+    const validated = parsed.data;
+    const clientWhatsappUrl = buildWhatsAppUrl(
+      whatsappNumber,
+      formatAspirasiWhatsAppMessage(validated)
+    );
+
+    const fallbackSuccess: AspirasiResponse = {
+      ok: true,
+      message:
+        "Aspirasi Anda siap dikirim. Klik tombol di bawah untuk meneruskan langsung ke WhatsApp Humas DPD PKS Kota Sukabumi.",
+      whatsappUrl: clientWhatsappUrl,
+    };
+
     try {
-      const response = await fetch("/api/aspirasi", {
+      const response = await fetch(withBasePath("/api/aspirasi"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          kecamatan,
-          contact,
-          topic,
-          message,
-          website,
-        }),
+        body: JSON.stringify(payload),
       });
-      const data = (await response.json()) as AspirasiResponse;
-      setResult(data);
 
-      if (response.ok && data.ok) {
+      const contentType = response.headers.get("content-type") ?? "";
+      if (contentType.includes("application/json")) {
+        const data = (await response.json()) as AspirasiResponse;
+        setResult(data);
+        if (response.ok && data.ok) {
+          setName("");
+          setContact("");
+          setMessage("");
+        }
+      } else {
+        // Hosting statis (GitHub Pages) tidak memiliki endpoint /api/aspirasi
+        setResult(fallbackSuccess);
         setName("");
         setContact("");
         setMessage("");
       }
     } catch {
-      setResult({
-        ok: false,
-        message: "Terjadi gangguan koneksi. Silakan coba beberapa saat lagi.",
-      });
+      setResult(fallbackSuccess);
+      setName("");
+      setContact("");
+      setMessage("");
     } finally {
       setLoading(false);
     }

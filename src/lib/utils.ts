@@ -57,6 +57,23 @@ export function buildWhatsAppUrl(phone: string, message: string): string {
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 }
 
+export function formatAspirasiWhatsAppMessage(data: {
+  name: string;
+  kecamatan: string;
+  contact: string;
+  topic: string;
+  message: string;
+}): string {
+  return [
+    "*Aspirasi Warga — Web DPD PKS Kota Sukabumi*",
+    `Nama: ${data.name}`,
+    `Kecamatan: ${data.kecamatan}`,
+    `Kontak: ${data.contact}`,
+    `Topik: ${data.topic}`,
+    `Pesan: ${data.message}`,
+  ].join("\n");
+}
+
 /**
  * Tambahkan basePath (untuk deploy di subpath seperti GitHub Pages) ke URL
  * aset/gambar lokal. URL absolut (http/https/data) dibiarkan apa adanya.
@@ -65,5 +82,6 @@ export function withBasePath(path: string): string {
   const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
   if (!base || !path) return path;
   if (/^(https?:|data:|blob:|#)/.test(path)) return path;
+  if (path === base || path.startsWith(`${base}/`)) return path;
   return path.startsWith("/") ? `${base}${path}` : `${base}/${path}`;
 }

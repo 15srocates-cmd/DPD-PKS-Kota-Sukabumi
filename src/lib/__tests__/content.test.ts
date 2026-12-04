@@ -10,7 +10,13 @@ import {
   getUpcomingAgendas,
 } from "../content";
 import { aspirasiInputSchema } from "../schemas";
-import { buildWhatsAppUrl, formatTanggalIndonesia, sanitizePhoneForWa } from "../utils";
+import {
+  buildWhatsAppUrl,
+  formatAspirasiWhatsAppMessage,
+  formatTanggalIndonesia,
+  sanitizePhoneForWa,
+  withBasePath,
+} from "../utils";
 
 describe("Seed Content & Schema Integrity", () => {
   it("loads and validates site settings", async () => {
@@ -93,5 +99,34 @@ describe("Aspirasi Validation & Helpers", () => {
     expect(buildWhatsAppUrl("081234567890", "Halo Sukabumi")).toContain(
       "https://wa.me/6281234567890?text="
     );
+
+    const waText = formatAspirasiWhatsAppMessage({
+      name: "Budi",
+      kecamatan: "Cikole",
+      contact: "081234567890",
+      topic: "Layanan Kesehatan",
+      message: "Mohon layanan posyandu keliling.",
+    });
+    expect(waText).toContain("Nama: Budi");
+    expect(waText).toContain("Kecamatan: Cikole");
+    expect(waText).toContain("Topik: Layanan Kesehatan");
+  });
+
+  it("prefixes local paths with NEXT_PUBLIC_BASE_PATH without double-prefixing", () => {
+    const prev = process.env.NEXT_PUBLIC_BASE_PATH;
+    try {
+      process.env.NEXT_PUBLIC_BASE_PATH = "/DPD-PKS-Kota-Sukabumi";
+      expect(withBasePath("/images/hero.jpg")).toBe("/DPD-PKS-Kota-Sukabumi/images/hero.jpg");
+      expect(withBasePath("/DPD-PKS-Kota-Sukabumi/berita/test")).toBe(
+        "/DPD-PKS-Kota-Sukabumi/berita/test"
+      );
+      expect(withBasePath("https://pks.id/logo.png")).toBe("https://pks.id/logo.png");
+    } finally {
+      if (prev === undefined) {
+        delete process.env.NEXT_PUBLIC_BASE_PATH;
+      } else {
+        process.env.NEXT_PUBLIC_BASE_PATH = prev;
+      }
+    }
   });
 });

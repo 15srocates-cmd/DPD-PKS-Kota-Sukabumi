@@ -4,7 +4,6 @@ Portal web resmi **Dewan Pengurus Daerah Partai Keadilan Sejahtera (DPD PKS) Kot
 
 > "Bersama Melayani Warga Kota Sukabumi"
 
-- **Live:** https://15srocates-cmd.github.io/DPD-PKS-Kota-Sukabumi/
 - **Repo:** https://github.com/15srocates-cmd/DPD-PKS-Kota-Sukabumi
 
 ---
@@ -40,8 +39,7 @@ Situs informasi program daerah, kabar pelayanan masyarakat, kinerja Fraksi DPRD,
 ├── scripts/            # Skrip export statis
 ├── draft/              # Draft HTML multi-halaman (untuk presentasi)
 ├── draft-web.html      # Draft satu file (scroll panjang)
-├── draft-tabs.html     # Draft satu file (navigasi tab)
-└── .github/workflows/  # CI deploy ke GitHub Pages
+└── draft-tabs.html     # Draft satu file (navigasi tab)
 ```
 
 ## Menjalankan secara lokal
@@ -83,17 +81,20 @@ npm run export:static
 
 Menghasilkan folder `out/` berisi seluruh situs sebagai HTML statis, tanpa mengubah kode sumber.
 
-### Deploy otomatis ke GitHub Pages
+### Deploy ke VPS (Disarankan)
 
-Deploy berjalan otomatis via **GitHub Actions** (`.github/workflows/deploy.yml`): setiap `git push` ke branch `main`, situs di-build dan di-publish ulang. Tidak perlu langkah manual.
+Menjalankan aplikasi langsung di VPS (Node.js 20+) membuat seluruh fitur berjalan penuh, termasuk **endpoint `/api/aspirasi`** dan **CMS `/keystatic`**.
 
-Alur pembaruan konten:
+1. Salin `.env.example` menjadi `.env` dan sesuaikan nilai `NEXT_PUBLIC_SITE_URL` (domain resmi Anda) serta konfigurasi Keystatic/webhook.
+2. Jalankan build dan server produksi:
 
 ```bash
-git add .
-git commit -m "perbarui berita ..."
-git push
+npm ci
+npm run build
+npm start        # berjalan di port 3000 (kelola dengan PM2 atau systemd)
 ```
+
+3. Pasang reverse proxy (Nginx / Caddy) dengan HTTPS (Let's Encrypt) menuju `http://127.0.0.1:3000`.
 
 ### Script tersedia
 
@@ -116,6 +117,7 @@ Tiga versi draft untuk bahan review pengurus (HTML mandiri, bisa dibuka langsung
 | `draft-tabs.html` | Satu file, navigasi tab (seperti situs multi-halaman) |
 | `draft/` | Multi-halaman terpisah (buka `draft/index.html`) |
 
-## Batasan hosting statis
+## Catatan mode statis vs VPS
 
-GitHub Pages hanya menyajikan file statis, sehingga **CMS admin (`/keystatic`)** dan **pengiriman form aspirasi** tidak aktif di situs live (butuh server). Untuk mengaktifkannya kelak, deploy ke **Vercel** atau **Netlify**.
+- **VPS (Node.js server):** seluruh fitur aktif penuh, termasuk **CMS admin (`/keystatic`)** dan **API form aspirasi (`/api/aspirasi`)**.
+- **Static export (`npm run export:static`):** hanya menyajikan file statis di `out/` (tanpa `/keystatic` dan `/api/aspirasi`; form aspirasi otomatis *fallback* ke validasi klien + WhatsApp).

@@ -25,6 +25,8 @@ export async function generateMetadata({ params }: BeritaDetailPageProps): Promi
     return { title: "Berita Tidak Ditemukan" };
   }
 
+  const coverImageUrl = withBasePath(article.coverImage);
+
   return {
     title: article.title,
     description: article.excerpt,
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: BeritaDetailPageProps): Promi
       publishedTime: article.publishedAt,
       images: [
         {
-          url: article.coverImage,
+          url: coverImageUrl,
           alt: article.title,
         },
       ],
@@ -44,7 +46,7 @@ export async function generateMetadata({ params }: BeritaDetailPageProps): Promi
       card: "summary_large_image",
       title: article.title,
       description: article.excerpt,
-      images: [article.coverImage],
+      images: [coverImageUrl],
     },
   };
 }
