@@ -10,7 +10,7 @@ import {
   getUpcomingAgendas,
 } from "../content";
 import { aspirasiInputSchema } from "../schemas";
-import { normalizeDppFeedItems } from "../dpp-feed";
+import { buildDailyCuratedFeed, normalizeDppFeedItems } from "../dpp-feed";
 import {
   buildWhatsAppUrl,
   formatAspirasiWhatsAppMessage,
@@ -165,5 +165,32 @@ describe("Aspirasi Validation & Helpers", () => {
     expect(items[0].title).toBe("Berita Terbaru");
     expect(items[0].publishedAt).toBe("2026-12-08");
     expect(items[1].title).toBe("Berita Lama");
+  });
+
+  it("curates max 3 DPP and 2 Sukabumi items per day prioritized by score", () => {
+    const dppRaw = [
+      { title: "DPP 1", link: "https://example.com/d1", score: 5, sent: "2026-12-08T01:00:00Z" },
+      { title: "DPP 2", link: "https://example.com/d2", score: 9, sent: "2026-12-08T02:00:00Z" },
+      { title: "DPP 3", link: "https://example.com/d3", score: 8, sent: "2026-12-08T03:00:00Z" },
+      { title: "DPP 4", link: "https://example.com/d4", score: 7, sent: "2026-12-08T04:00:00Z" },
+      { title: "DPP 5", link: "https://example.com/d5", score: 3, sent: "2026-12-08T05:00:00Z" },
+    ];
+    const skbRaw = [
+      { title: "SKB 1", link: "https://example.com/s1", score: 4, sent: "2026-12-08T01:00:00Z" },
+      { title: "SKB 2", link: "https://example.com/s2", score: 10, sent: "2026-12-08T02:00:00Z" },
+      { title: "SKB 3", link: "https://example.com/s3", score: 8, sent: "2026-12-08T03:00:00Z" },
+      { title: "SKB 4", link: "https://example.com/s4", score: 6, sent: "2026-12-08T04:00:00Z" },
+    ];
+
+    const curated = buildDailyCuratedFeed(dppRaw, skbRaw);
+    expect(curated).toHaveLength(5);
+
+    const dppTitles = curated.filter((i) => i.bot === "dpp-pks").map((i) => i.title);
+    const skbTitles = curated.filter((i) => i.bot === "sukabumi").map((i) => i.title);
+
+    expect(dppTitles).toHaveLength(3);
+    expect(dppTitles).toEqual(expect.arrayContaining(["DPP 2", "DPP 3", "DPP 4"]));
+    expect(skbTitles).toHaveLength(2);
+    expect(skbTitles).toEqual(expect.arrayContaining(["SKB 2", "SKB 3"]));
   });
 });

@@ -183,12 +183,12 @@ export function NewsExplorer({ articles, dppArticles }: NewsExplorerProps) {
           </span>
           <h1 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
             {activeTab === "dpp"
-              ? "Kabar DPP PKS"
+              ? "Kabar DPP & Pantauan Sukabumi"
               : "Berita & Kegiatan DPD PKS Kota Sukabumi"}
           </h1>
           <p className="mt-2 text-base text-slate-600">
             {activeTab === "dpp"
-              ? "Rangkuman pemberitaan nasional terkait DPP PKS yang diperbarui secara otomatis dari berbagai media massa."
+              ? "Update otomatis setiap hari dari berbagai media massa (kurasi maks. 3 berita DPP PKS dan 2 berita Sukabumi per hari)."
               : "Dokumentasi kegiatan pelayanan warga, rilis Fraksi DPRD, dan program daerah Kota Sukabumi."}
           </p>
         </div>

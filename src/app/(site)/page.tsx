@@ -30,7 +30,7 @@ export default async function HomePage() {
     getUpcomingAgendas(3),
     getFraksiMembers(),
     getSiteSettings(),
-    getDppNews(3),
+    getDppNews(5),
   ]);
 
   const featuredNews = allNews.filter((item) => item.featured);
@@ -321,10 +321,10 @@ export default async function HomePage() {
               <div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-pks-orange">
                   <Globe className="h-4 w-4" />
-                  Pantauan Nasional
+                  Update Harian Otomatis (3 DPP &amp; 2 Sukabumi)
                 </span>
                 <h2 className="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-                  Kabar DPP PKS
+                  Kabar DPP &amp; Pantauan Media
                 </h2>
               </div>
               <Link
