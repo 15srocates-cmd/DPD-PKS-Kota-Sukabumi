@@ -1,16 +1,17 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getAllNews } from "@/lib/content";
+import { getDppNews } from "@/lib/dpp-feed";
 import { NewsExplorer } from "@/components/sections/NewsExplorer";
 
 export const metadata: Metadata = {
-  title: "Berita & Dokumentasi Kegiatan",
+  title: "Berita & Kabar DPP PKS",
   description:
-    "Kabar terbaru kegiatan DPD PKS Kota Sukabumi, pelayanan warga, aktivitas Fraksi DPRD, dan opini daerah.",
+    "Kabar terbaru kegiatan DPD PKS Kota Sukabumi, Fraksi DPRD, pelayanan warga, serta pantauan Kabar DPP PKS.",
 };
 
 export default async function BeritaPage() {
-  const allNews = await getAllNews();
+  const [allNews, dppNews] = await Promise.all([getAllNews(), getDppNews()]);
 
   return (
     <Suspense
@@ -20,7 +21,7 @@ export default async function BeritaPage() {
         </div>
       }
     >
-      <NewsExplorer articles={allNews} />
+      <NewsExplorer articles={allNews} dppArticles={dppNews} />
     </Suspense>
   );
 }

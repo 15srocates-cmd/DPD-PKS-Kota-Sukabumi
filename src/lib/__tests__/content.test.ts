@@ -10,6 +10,7 @@ import {
   getUpcomingAgendas,
 } from "../content";
 import { aspirasiInputSchema } from "../schemas";
+import { normalizeDppFeedItems } from "../dpp-feed";
 import {
   buildWhatsAppUrl,
   formatAspirasiWhatsAppMessage,
@@ -128,5 +129,41 @@ describe("Aspirasi Validation & Helpers", () => {
         process.env.NEXT_PUBLIC_BASE_PATH = prev;
       }
     }
+  });
+
+  it("normalizes, deduplicates, and sorts DPP feed items", () => {
+    const items = normalizeDppFeedItems([
+      {
+        title: "Berita Lama",
+        link: "https://example.com/1",
+        summary: "Ringkasan lama",
+        category: "Politik",
+        source: "Media A",
+        published: "2026-12-01T10:00:00+00:00",
+        sent: "2026-12-01T12:00:00+00:00",
+      },
+      {
+        title: "Berita Terbaru",
+        link: "https://example.com/2",
+        summary: "Ringkasan baru",
+        category: "Kebijakan",
+        source: "Media B",
+        published: "2026-12-08T01:00:00+00:00",
+        sent: "2026-12-08T02:00:00+00:00",
+      },
+      {
+        title: "Duplikat",
+        link: "https://example.com/2",
+      },
+      {
+        title: "Link Tidak Valid",
+        link: "javascript:alert(1)",
+      },
+    ]);
+
+    expect(items).toHaveLength(2);
+    expect(items[0].title).toBe("Berita Terbaru");
+    expect(items[0].publishedAt).toBe("2026-12-08");
+    expect(items[1].title).toBe("Berita Lama");
   });
 });

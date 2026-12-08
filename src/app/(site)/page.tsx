@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Calendar,
+  Globe,
   Landmark,
   MapPin,
   MessageSquareHeart,
@@ -16,17 +17,20 @@ import {
   getSiteSettings,
   getUpcomingAgendas,
 } from "@/lib/content";
+import { getDppNews } from "@/lib/dpp-feed";
 import { formatTanggalIndonesia, withBasePath } from "@/lib/utils";
 import { NewsCard } from "@/components/cards/NewsCard";
+import { DppNewsCard } from "@/components/cards/DppNewsCard";
 import { AgendaCard } from "@/components/cards/AgendaCard";
 import { DewanCard } from "@/components/cards/DewanCard";
 
 export default async function HomePage() {
-  const [allNews, agendas, fraksiMembers, settings] = await Promise.all([
+  const [allNews, agendas, fraksiMembers, settings, dppNews] = await Promise.all([
     getAllNews(),
     getUpcomingAgendas(3),
     getFraksiMembers(),
     getSiteSettings(),
+    getDppNews(3),
   ]);
 
   const featuredNews = allNews.filter((item) => item.featured);
@@ -308,6 +312,38 @@ export default async function HomePage() {
           )}
         </div>
       </section>
+
+      {/* Kabar DPP PKS */}
+      {dppNews.length > 0 && (
+        <section className="border-t border-slate-100 py-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-pks-orange">
+                  <Globe className="h-4 w-4" />
+                  Pantauan Nasional
+                </span>
+                <h2 className="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+                  Kabar DPP PKS
+                </h2>
+              </div>
+              <Link
+                href="/berita?tab=dpp"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-pks-orange hover:underline"
+              >
+                Lihat semua Kabar DPP
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mt-7 grid gap-6 md:grid-cols-3">
+              {dppNews.map((item) => (
+                <DppNewsCard key={item.link} item={item} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
