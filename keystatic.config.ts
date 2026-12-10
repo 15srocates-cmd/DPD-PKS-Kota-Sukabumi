@@ -87,10 +87,15 @@ export default config({
           ],
           defaultValue: "Berita Daerah",
         }),
-        excerpt: fields.text({ label: "Ringkasan Singkat", multiline: true }),
+        excerpt: fields.text({
+          label: "Ringkasan Singkat",
+          multiline: true,
+          validation: { isRequired: true, length: { min: 10 } },
+        }),
         coverImage: fields.text({
           label: "Path Gambar Sampul (misal /images/uploads/foto.jpg)",
           defaultValue: "/images/cover-pelayanan.svg",
+          validation: { isRequired: true },
         }),
         author: fields.text({
           label: "Penulis",
@@ -116,12 +121,25 @@ export default config({
       schema: {
         title: fields.slug({ name: { label: "Nama Agenda" } }),
         eventDate: fields.date({ label: "Tanggal Acara", validation: { isRequired: true } }),
-        startTime: fields.text({ label: "Jam Mulai (misal 08:30 WIB)" }),
+        startTime: fields.text({
+          label: "Jam Mulai (misal 08:30 WIB)",
+          validation: { isRequired: true },
+        }),
         endTime: fields.text({ label: "Jam Selesai (Opsional)" }),
-        location: fields.text({ label: "Lokasi di Kota Sukabumi" }),
-        organizer: fields.text({ label: "Penyelenggara (DPD / DPC)" }),
+        location: fields.text({
+          label: "Lokasi di Kota Sukabumi",
+          validation: { isRequired: true },
+        }),
+        organizer: fields.text({
+          label: "Penyelenggara (DPD / DPC)",
+          validation: { isRequired: true },
+        }),
         isPublic: fields.checkbox({ label: "Terbuka untuk Masyarakat Umum", defaultValue: true }),
-        summary: fields.text({ label: "Keterangan Kegiatan", multiline: true }),
+        summary: fields.text({
+          label: "Keterangan Kegiatan",
+          multiline: true,
+          validation: { isRequired: true },
+        }),
         registrationLink: fields.text({ label: "Link Pendaftaran (Opsional)" }),
       },
     }),
@@ -136,11 +154,24 @@ export default config({
           label: "Path Foto",
           defaultValue: "/images/dewan-placeholder.svg",
         }),
-        dapil: fields.text({ label: "Daerah Pemilihan (Dapil)" }),
-        commission: fields.text({ label: "Komisi DPRD" }),
-        roleInFraksi: fields.text({ label: "Jabatan di Fraksi" }),
+        dapil: fields.text({
+          label: "Daerah Pemilihan (Dapil)",
+          validation: { isRequired: true },
+        }),
+        commission: fields.text({
+          label: "Komisi DPRD",
+          validation: { isRequired: true },
+        }),
+        roleInFraksi: fields.text({
+          label: "Jabatan di Fraksi",
+          validation: { isRequired: true },
+        }),
         period: fields.text({ label: "Periode Jabatan", defaultValue: "2024–2029" }),
-        bio: fields.text({ label: "Profil Singkat", multiline: true }),
+        bio: fields.text({
+          label: "Profil Singkat",
+          multiline: true,
+          validation: { isRequired: true, length: { min: 10 } },
+        }),
         focusIssues: fields.array(fields.text({ label: "Fokus Advokasi" }), {
           label: "Isu & Fokus Advokasi",
           itemLabel: (props) => props.value || "Isu",
@@ -156,9 +187,19 @@ export default config({
         kecamatan: fields.slug({
           name: { label: "Nama Kecamatan (Cikole, Citamiang, dll.)" },
         }),
-        chairperson: fields.text({ label: "Ketua DPC" }),
-        address: fields.text({ label: "Alamat Sekretariat DPC", multiline: true }),
-        whatsapp: fields.text({ label: "WhatsApp Layanan DPC" }),
+        chairperson: fields.text({
+          label: "Ketua DPC",
+          validation: { isRequired: true },
+        }),
+        address: fields.text({
+          label: "Alamat Sekretariat DPC",
+          multiline: true,
+          validation: { isRequired: true },
+        }),
+        whatsapp: fields.text({
+          label: "WhatsApp Layanan DPC",
+          validation: { isRequired: true },
+        }),
         scheduleInfo: fields.text({ label: "Jadwal Pelayanan (Opsional)" }),
       },
     }),
@@ -179,8 +220,15 @@ export default config({
           defaultValue: "Rilis Pers",
         }),
         publishedAt: fields.date({ label: "Tanggal Rilis", validation: { isRequired: true } }),
-        summary: fields.text({ label: "Ringkasan", multiline: true }),
-        fileUrl: fields.text({ label: "Tautan Dokumen / PDF" }),
+        summary: fields.text({
+          label: "Ringkasan",
+          multiline: true,
+          validation: { isRequired: true, length: { min: 10 } },
+        }),
+        fileUrl: fields.text({
+          label: "Tautan Dokumen / PDF",
+          validation: { isRequired: true },
+        }),
       },
     }),
   },

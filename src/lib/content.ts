@@ -37,14 +37,19 @@ async function readJsonCollection<T>(
   schema: { parse: (input: unknown) => T }
 ): Promise<Array<T & { slug: string }>> {
   const files = await readDirectoryFiles(subDir, ".json");
-  const items = await Promise.all(
-    files.map(async (file) => {
+  const items: Array<T & { slug: string }> = [];
+  for (const file of files) {
+    try {
       const slug = file.replace(/\.json$/, "");
       const raw = await fs.readFile(path.join(CONTENT_ROOT, subDir, file), "utf8");
       const parsed = schema.parse(JSON.parse(raw));
-      return { slug, ...parsed };
-    })
-  );
+      items.push({ slug, ...parsed });
+    } catch (error) {
+      // Lewati file yang rusak/tidak lolos validasi agar satu entri bermasalah
+      // tidak mematikan seluruh halaman (menghindari error 500).
+      console.error(`[content] Melewati file tidak valid: ${subDir}/${file}`, error);
+    }
+  }
   return items;
 }
 
@@ -55,19 +60,23 @@ export async function getAllNews(options?: {
   tag?: string;
 }): Promise<NewsSummary[]> {
   const files = await readDirectoryFiles("berita", ".mdx");
-  const list = await Promise.all(
-    files.map(async (file) => {
+  const list: NewsSummary[] = [];
+  for (const file of files) {
+    try {
       const slug = file.replace(/\.mdx$/, "");
       const raw = await fs.readFile(path.join(CONTENT_ROOT, "berita", file), "utf8");
       const { data, content } = matter(raw);
       const frontmatter = newsFrontmatterSchema.parse(data);
-      return {
+      list.push({
         slug,
         ...frontmatter,
         readingTimeMinutes: estimateReadingTime(content),
-      };
-    })
-  );
+      });
+    } catch (error) {
+      // Lewati file berita yang tidak valid agar tidak mematikan seluruh halaman.
+      console.error(`[content] Melewati file tidak valid: berita/${file}`, error);
+    }
+  }
 
   const sorted = list.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
